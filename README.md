@@ -1,83 +1,71 @@
-# AI-Driven YOLO Dataset Generator
+# An AR System for On-Site Fire Safety Inspection
 
-An end-to-end generative AI pipeline for object detection dataset generation and training. Leverages GPT-2 for label generation, Qwen for synthetic image generation, and ultimately trains YOLO object detection models.
+Fire Augmented Inspection with Reasoning Expertise system (FAIRE) is xxx.
 
 ## 🚀 Quick Start
 
-### Environment Setup
+### Installation
+
+Clone the repository to your local machine:
 
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd tmp-inspector
+```
+
+### Out-of-the-box Usage
+
+Copy or move the `app` folder to xxx
+
+Please refer to [unity samples](https://github.com/oculus-samples/Unity-PassthroughCameraApiSamples).
+
+## 🔭 Advanced Exploration
+
+For who want to explore the system in depth, please follow the steps below.
+
+### Setup Environment
+
+Install the required dependencies with a virtual environment:
+
+```bash
+# Create a virtual environment with conda:
+conda create -n <env_name> python=3.12
+
+# Activate the virtual environment:
+conda activate <env_name>
 
 # Install dependencies
 pip install -r requirements.txt
-
-# Additional dependencies (if needed)
-pip install ultralytics torch pillow pyyaml
 ```
 
-### Usage Pipeline
+**Note 1:** Please also make sure to install the [PyTorch](https://pytorch.org/get-started/locally/) (≥2.0)
+ with compatible [CUDA](https://developer.nvidia.com/cuda-downloads) (≥13.0) for your system.
 
-#### 1. Train GPT-2 Model
+### Module Examples
 
-```bash
-python src/label_generation/gpt2_train.py \
-    --dataset_path <your-dataset-path> \
-    --output_dir ./models/gpt2-bbox \
-    --num_train_epochs 10
+In our proposed system, we develop several modules to facilitate the inspection
+ process. Please find the instructions for each corresponding module below.
+
+- **[Automated Dataset Synthesis Pipeline](modules/image_gen/)**  
+    Use LoRA to fine-tune a Qwen-Image-2.1 model for generating synthetic images and corresponding labels for constructing a specific object detection dataset.
+
+- **[Clause-Aware Retrieval-Augmented Generation](modules/agentic_rag/)**  
+    Build a RAG system designed for effectively indexing codes and regulations, then generate responses based on the multi-hop retrieved information.
+
+- **[Multi-Object Detection Model Training](modules/object_det)**  
+    Learn how to train a YOLOv11 model for fire safety inspection task, and export the model to ONNX format for AR headset deployment.
+
+## 📚 BibTeX
+
+If you find this repository useful in your research, please cite our work:
+```bibtex
+@article{ding2027faire,
+  title = {xxx},
+  author={Ding, Saizhe and xxx},
+}
 ```
 
-**Parameters:**
-- `--dataset_path`: Training data path
-- `--output_dir`: Model output directory
-- `--num_train_epochs`: Number of training epochs
+## 🙏 Acknowledgement
 
-#### 2. Generate Bounding Box Labels
-
-```bash
-python src/label_generation/gpt2_generate.py \
-    --model_path ./models/gpt2-bbox \
-    --output_dir ./generated_labels \
-    --num_samples 1000
-```
-
-**Parameters:**
-- `--model_path`: Path to the trained GPT-2 model
-- `--output_dir`: Output directory for generated labels
-- `--num_samples`: Number of samples to generate
-
-#### 3. Synthesize Training Images
-
-```bash
-python src/image_synthesis/qwen_generate.py \
-    --class_config config/qwen_class_tmp.csv \
-    --qwen_model Qwen/Qwen-Image-Edit-2511 \
-    --resolution 1024 \
-    --output_dir ./generated_dataset
-```
-
-**Parameters:**
-- `--class_config`: Class configuration file
-- `--qwen_model`: Qwen model path or HuggingFace identifier
-- `--resolution`: Image resolution
-- `--output_dir`: Output dataset directory
-
-#### 4. Train YOLO Model
-
-```bash
-python src/object_detection/yolo_train.py
-```
-
-Or directly modify the dataset configuration path in the script:
-
-```python
-# Edit yolo_train.py
-train_results = model.train(
-    data="./data/your-dataset/data.yaml",
-    epochs=100,
-    imgsz=1024,
-    device="0"
-)
-```
+We would like to thank [Tianyu FAN](mailto:tian-yu.fan@connect.polyu.hk) for his 
+ valuable insights and support in this project.

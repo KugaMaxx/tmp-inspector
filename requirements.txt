@@ -1,6 +1,11 @@
 accelerate
 datasets
 diffusers
+llama-index[all]
+mineru
+pandas
 peft
+torchmetrics
 transformers
 ultralytics
+vllm
